@@ -1,0 +1,20 @@
+[workspace]
+authors = ["Anonymized"]
+channels = ["pytorch", "nvidia", "conda-forge"]
+name = "icse2027"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "3.12.*"
+transformers = "*"
+numpy = "*"
+tqdm = "*"
+scikit-learn = ">=1.9.0,<2"
+networkx = "*"
+gitpython = "*"
+pip = ">=26.1.2,<27"
+xgboost = ">=3.2.0,<4"
+lightgbm = ">=4.6.0,<5"

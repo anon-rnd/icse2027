@@ -1,0 +1,20 @@
+{
+  "timestamp": "20260625_155301",
+  "run_id": "first_parent_auto_codebert_pca_var_0_9_balanced",
+  "repositories": [
+    "spring-framework",
+    "junit-framework",
+    "maven",
+    "jenkins",
+    "ghidra",
+    "netty",
+    "hibernate"
+  ],
+  "no_codebert_forced": false,
+  "balance_classes": true,
+  "pca_components": 50,
+  "pca_variance": 0.9,
+  "create_latex_table": true,
+  "dataset_builder_assumption": "first_parent",
+  "java_diff_only": true
+}

@@ -1,0 +1,79 @@
+{
+  "spring-framework": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 19389,
+      "found_embeddings": 19389,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "junit-framework": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 4525,
+      "found_embeddings": 4525,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "maven": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 6277,
+      "found_embeddings": 6277,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "jenkins": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 9156,
+      "found_embeddings": 9156,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "ghidra": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 4841,
+      "found_embeddings": 4841,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "netty": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 8778,
+      "found_embeddings": 8778,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  },
+  "hibernate": {
+    "used_codebert": true,
+    "embedding_status": {
+      "available": true,
+      "reason": "all embeddings found",
+      "total_samples": 17344,
+      "found_embeddings": 17344,
+      "missing_embeddings": 0,
+      "missing_examples": []
+    }
+  }
+}

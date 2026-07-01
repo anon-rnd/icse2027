@@ -1,0 +1,819 @@
+{
+  "dataset": "dataset/jenkins",
+  "task": "architecture_regression",
+  "targets_requested": [
+    "metrics",
+    "deltas"
+  ],
+  "features": {
+    "input_metric_features": [
+      "num_nodes",
+      "num_edges",
+      "num_cyclic_components",
+      "avg_fan_in",
+      "avg_fan_out"
+    ],
+    "target_metric_features": [
+      "num_nodes",
+      "num_edges",
+      "num_cyclic_components"
+    ],
+    "diff_features": [
+      "diff_chars",
+      "diff_lines",
+      "added_lines",
+      "removed_lines"
+    ],
+    "codebert_enabled": true,
+    "pca_components": 50,
+    "pca_variance": 0.9,
+    "pca_selection": "variance",
+    "mlp_enabled": false
+  },
+  "split": {
+    "samples": 9156,
+    "train": 6409,
+    "validation": 1373,
+    "test": 1374
+  },
+  "load_metadata": {
+    "skipped_codebert": 0,
+    "missing_codebert_examples": []
+  },
+  "results": [
+    {
+      "target": "metrics",
+      "target_columns": [
+        "num_nodes",
+        "num_edges",
+        "num_cyclic_components"
+      ],
+      "split": {
+        "train": 6409,
+        "validation": 1373,
+        "test": 1374
+      },
+      "results": [
+        {
+          "target": "metrics",
+          "model": "Persistence baseline: predict metrics_t",
+          "feature_config": "metrics_t",
+          "mae": 0.11280931586608443,
+          "mse": 0.8343037360504608,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 0.036390101892285295,
+              "mse": 0.10480349344978165
+            },
+            "num_edges": {
+              "mae": 0.302037845705968,
+              "mse": 2.398107714701601
+            },
+            "num_cyclic_components": {
+              "mae": 0.0,
+              "mse": 0.0
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "Linear Regression",
+          "feature_config": "metrics_t",
+          "mae": 0.1430395213600958,
+          "mse": 0.8301080765916854,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 0.06582789267295323,
+              "mse": 0.10742629360706776
+            },
+            "num_edges": {
+              "mae": 0.3611150798844435,
+              "mse": 2.3828930761968077
+            },
+            "num_cyclic_components": {
+              "mae": 0.0021755915228905682,
+              "mse": 4.859971192311253e-06
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "Linear Regression",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 0.35612151123053093,
+          "mse": 20.82844785492869,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 0.08888086385456075,
+              "mse": 0.12597999510232913
+            },
+            "num_edges": {
+              "mae": 0.9763331344228086,
+              "mse": 62.35921409327868
+            },
+            "num_cyclic_components": {
+              "mae": 0.0031505354142239727,
+              "mse": 0.00014947640513231997
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 99.46646979621575,
+          "mse": 24644.22892224247,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.93556635128579,
+              "mse": 1230.1905313683792
+            },
+            "num_edges": {
+              "mae": 264.46384303736056,
+              "mse": 72702.49623535913
+            },
+            "num_cyclic_components": {
+              "mae": 0.0,
+              "mse": 0.0
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 98.57573617229122,
+          "mse": 24244.06725771719,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.491917078498496,
+              "mse": 1200.404227883467
+            },
+            "num_edges": {
+              "mae": 262.23439992046775,
+              "mse": 71531.79753925548
+            },
+            "num_cyclic_components": {
+              "mae": 0.0008915179074244381,
+              "mse": 6.0134366050341155e-06
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 99.86646006932843,
+          "mse": 24900.58982100696,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.64110723034796,
+              "mse": 1210.4091763424776
+            },
+            "num_edges": {
+              "mae": 265.9548469924622,
+              "mse": 73491.36007008945
+            },
+            "num_cyclic_components": {
+              "mae": 0.0034259851762639295,
+              "mse": 0.000216589001483463
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "metrics",
+          "model": "Ridge Regression",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 0.5379975832268403,
+          "mse": 1.518022019798045,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 0.09047559086540347,
+              "mse": 0.10421963363231743
+            },
+            "num_edges": {
+              "mae": 1.5204133143559013,
+              "mse": 4.449833002464566
+            },
+            "num_cyclic_components": {
+              "mae": 0.0031038444592184425,
+              "mse": 1.3423297250429388e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "Ridge Regression",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 0.7066041641346122,
+          "mse": 24.036377286980066,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 0.10093784006065845,
+              "mse": 0.12774341343733014
+            },
+            "num_edges": {
+              "mae": 2.0149961798630662,
+              "mse": 71.98128260221576
+            },
+            "num_cyclic_components": {
+              "mae": 0.0038784724801103373,
+              "mse": 0.00010584528700504121
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 99.23827185427801,
+          "mse": 24539.764948039494,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.821377668607475,
+              "mse": 1222.475364497266
+            },
+            "num_edges": {
+              "mae": 263.89343789422617,
+              "mse": 72396.81947962122
+            },
+            "num_cyclic_components": {
+              "mae": 0.0,
+              "mse": 0.0
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 99.3093153722188,
+          "mse": 24574.455123759064,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.83862427219796,
+              "mse": 1223.624003024922
+            },
+            "num_edges": {
+              "mae": 264.0893218444583,
+              "mse": 72499.74136825223
+            },
+            "num_cyclic_components": {
+              "mae": 0.0,
+              "mse": 0.0
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 99.56655221732133,
+          "mse": 24738.227448118036,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.65565291936394,
+              "mse": 1211.3836446957293
+            },
+            "num_edges": {
+              "mae": 265.0414781861951,
+              "mse": 73003.29814717484
+            },
+            "num_cyclic_components": {
+              "mae": 0.0025255464049926493,
+              "mse": 0.0005524845188400488
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 98.54046498429192,
+          "mse": 24220.29186462844,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.51563441736035,
+              "mse": 1201.9333500389746
+            },
+            "num_edges": {
+              "mae": 262.103351443095,
+              "mse": 71458.94192468646
+            },
+            "num_cyclic_components": {
+              "mae": 0.002409092420400317,
+              "mse": 0.0003191609269782991
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 99.59175169788101,
+          "mse": 24755.11882092121,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.62640441132939,
+              "mse": 1209.2804261648823
+            },
+            "num_edges": {
+              "mae": 265.1459934385474,
+              "mse": 73056.07600288057
+            },
+            "num_cyclic_components": {
+              "mae": 0.002857243766406725,
+              "mse": 3.3718197062990103e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "metrics",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 99.54934255138654,
+          "mse": 24731.483585894588,
+          "per_metric": {
+            "num_nodes": {
+              "mae": 33.630069701761,
+              "mse": 1209.5710575876908
+            },
+            "num_edges": {
+              "mae": 265.01431078589746,
+              "mse": 72984.8796465001
+            },
+            "num_cyclic_components": {
+              "mae": 0.0036471665014649432,
+              "mse": 5.359593677339404e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        }
+      ]
+    },
+    {
+      "target": "deltas",
+      "target_columns": [
+        "delta_num_nodes",
+        "delta_num_edges",
+        "delta_num_cyclic_components"
+      ],
+      "split": {
+        "train": 6409,
+        "validation": 1373,
+        "test": 1374
+      },
+      "results": [
+        {
+          "target": "deltas",
+          "model": "Persistence baseline: predict delta=0",
+          "feature_config": "constant_zero_delta",
+          "mae": 0.11280931586608443,
+          "mse": 0.8343037360504608,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.036390101892285295,
+              "mse": 0.10480349344978165
+            },
+            "delta_num_edges": {
+              "mae": 0.302037845705968,
+              "mse": 2.398107714701601
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0,
+              "mse": 0.0
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "Linear Regression",
+          "feature_config": "metrics_t",
+          "mae": 0.1430395213602427,
+          "mse": 0.8301080765916296,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.06582789267288236,
+              "mse": 0.10742629360705791
+            },
+            "delta_num_edges": {
+              "mae": 0.36111507988496094,
+              "mse": 2.3828930761966314
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0021755915228855558,
+              "mse": 4.859971192289437e-06
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "Linear Regression",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 0.3561215112304101,
+          "mse": 20.82844785492897,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.0888808638545183,
+              "mse": 0.12597999510232272
+            },
+            "delta_num_edges": {
+              "mae": 0.9763331344224921,
+              "mse": 62.35921409327952
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0031505354142194993,
+              "mse": 0.00014947640513227409
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 0.17036249840716722,
+          "mse": 0.6310695201721576,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.06313536829093597,
+              "mse": 0.09810216024247453
+            },
+            "delta_num_edges": {
+              "mae": 0.4472493300913061,
+              "mse": 1.795088454296897
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0007027968392597214,
+              "mse": 1.794597709899098e-05
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 0.21222174022828,
+          "mse": 1.2644796429716636,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.07619223946594277,
+              "mse": 0.21229886134137538
+            },
+            "delta_num_edges": {
+              "mae": 0.556614257171418,
+              "mse": 3.581032640720139
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.003858724047479192,
+              "mse": 0.00010742685348205032
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + diff_stats",
+          "mae": 1.4042903760137042,
+          "mse": 6.741575824354438,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.2692966547929701,
+              "mse": 0.22487373767618665
+            },
+            "delta_num_edges": {
+              "mae": 3.9396993013232913,
+              "mse": 19.999566662877257
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0038751719248442743,
+              "mse": 0.000287072509823499
+            }
+          },
+          "pca": null
+        },
+        {
+          "target": "deltas",
+          "model": "Ridge Regression",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 0.18101476654537432,
+          "mse": 0.7999040020413556,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.09365668804729393,
+              "mse": 0.10841849217172704
+            },
+            "delta_num_edges": {
+              "mae": 0.4462148650861404,
+              "mse": 2.291279594584797
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0031727465026891765,
+              "mse": 1.3919367538178637e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "Ridge Regression",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 0.3726544906640847,
+          "mse": 23.837317862705984,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.10108516971373935,
+              "mse": 0.1291867159784318
+            },
+            "delta_num_edges": {
+              "mae": 1.012935842291721,
+              "mse": 71.38266090932808
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.00394245998679473,
+              "mse": 0.00010596281136663572
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 3.318921936448772,
+          "mse": 28.420067708200722,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.9862667979966014,
+              "mse": 1.0985040211453858
+            },
+            "delta_num_edges": {
+              "mae": 8.970015308916782,
+              "mse": 84.16169626926191
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.00048370243293824073,
+              "mse": 2.834194916443045e-06
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "Random Forest",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 0.17863738396826126,
+          "mse": 0.6168009967918048,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.07031655634111966,
+              "mse": 0.09878856218097347
+            },
+            "delta_num_edges": {
+              "mae": 0.46435001724985353,
+              "mse": 1.7515938635965342
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.0012455783138097549,
+              "mse": 2.0564597909086542e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 2.012407579551259,
+          "mse": 43.604855894309985,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.2872547000777855,
+              "mse": 0.3329897524812309
+            },
+            "delta_num_edges": {
+              "mae": 5.745882937656526,
+              "mse": 130.48085238420146
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.004085100919465708,
+              "mse": 0.0007255462471150094
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "XGBoost",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 0.36258751095742725,
+          "mse": 1.5924400308644522,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.07900562348806575,
+              "mse": 0.17744054974025367
+            },
+            "delta_num_edges": {
+              "mae": 1.0002865311798126,
+              "mse": 4.597874786832951
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.008470378204403235,
+              "mse": 0.0020047560201411044
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + PCA(CodeBERT, var=0.9)",
+          "mae": 1.235140351461716,
+          "mse": 5.328619078314728,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.16172451250064035,
+              "mse": 0.1443362487064192
+            },
+            "delta_num_edges": {
+              "mae": 3.5410412834074956,
+              "mse": 15.841485858142882
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.002655258477012867,
+              "mse": 3.512809487192775e-05
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 5,
+            "codebert_embedding_dim": 768
+          }
+        },
+        {
+          "target": "deltas",
+          "model": "LightGBM",
+          "feature_config": "metrics_t + diff_stats + PCA(CodeBERT, var=0.9)",
+          "mae": 0.8333683708136411,
+          "mse": 2.565874370292951,
+          "per_metric": {
+            "delta_num_nodes": {
+              "mae": 0.11064563519388385,
+              "mse": 0.11446400729716152
+            },
+            "delta_num_edges": {
+              "mae": 2.385504709906192,
+              "mse": 7.583026534067987
+            },
+            "delta_num_cyclic_components": {
+              "mae": 0.003954767340848727,
+              "mse": 0.0001325695137214445
+            }
+          },
+          "pca": {
+            "pca_mode": "variance",
+            "pca_requested": 0.9,
+            "pca_components_actual": 64,
+            "pca_explained_variance": 0.9010288455797271,
+            "max_components": 768,
+            "num_non_codebert_features": 9,
+            "codebert_embedding_dim": 768
+          }
+        }
+      ]
+    }
+  ]
+}

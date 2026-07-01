@@ -1,0 +1,572 @@
+{
+  "dataset": "dataset/spring-framework",
+  "task": "architectural_impact_classification",
+  "label_definition": {
+    "edge_threshold": 5,
+    "node_threshold": 1,
+    "cyclic_threshold": 1
+  },
+  "class_balancing": {
+    "enabled": true,
+    "strategy": "balanced class_weight for sklearn/LightGBM, scale_pos_weight for XGBoost",
+    "train_negatives": 13020,
+    "train_positives": 552,
+    "scale_pos_weight": 23.58695652173913
+  },
+  "threshold_tuning": {
+    "enabled": true,
+    "selection_split": "validation",
+    "selection_metric": "f1",
+    "num_thresholds": 101
+  },
+  "features": {
+    "metric_features": [
+      "num_nodes",
+      "num_edges",
+      "num_cyclic_components",
+      "avg_fan_in",
+      "avg_fan_out"
+    ],
+    "diff_features": [
+      "diff_chars",
+      "diff_lines",
+      "added_lines",
+      "removed_lines"
+    ],
+    "codebert_enabled": true,
+    "codebert_pca_selection": "variance",
+    "codebert_pca_components_requested": null,
+    "codebert_pca_variance_requested": 0.9,
+    "feature_configurations": [
+      "metrics_t",
+      "metrics_t + diff_stats",
+      "metrics_t + PCA(CodeBERT)",
+      "metrics_t + diff_stats + PCA(CodeBERT)"
+    ],
+    "codebert_pca_metrics_codebert": {
+      "selection": "variance",
+      "requested": 0.9,
+      "components_actual": 56,
+      "explained_variance": 0.9015335207218914,
+      "max_components": 768,
+      "num_non_codebert_features": 5,
+      "codebert_embedding_dim": 768
+    },
+    "codebert_pca_metrics_diff_codebert": {
+      "selection": "variance",
+      "requested": 0.9,
+      "components_actual": 56,
+      "explained_variance": 0.9015335207218914,
+      "max_components": 768,
+      "num_non_codebert_features": 9,
+      "codebert_embedding_dim": 768
+    }
+  },
+  "split": {
+    "samples": 19389,
+    "train": 13572,
+    "validation": 2908,
+    "test": 2909,
+    "positive_class_ratio_all": 0.039506936922997574,
+    "positive_class_ratio_train": 0.040671971706454466,
+    "positive_class_ratio_validation": 0.04264099037138927,
+    "positive_class_ratio_test": 0.030938466827088347
+  },
+  "results": [
+    {
+      "model": "Majority baseline",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9690615331729117,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.030938466827088347,
+        "confusion_matrix": [
+          [
+            2819,
+            0
+          ],
+          [
+            90,
+            0
+          ]
+        ]
+      },
+      "tuned_threshold": 0.0,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.08179419525065963,
+      "tuned_threshold_results": {
+        "accuracy": 0.030938466827088347,
+        "balanced_accuracy": 0.5,
+        "precision": 0.030938466827088347,
+        "recall": 1.0,
+        "f1": 0.06002000666888963,
+        "roc_auc": 0.5,
+        "pr_auc": 0.030938466827088347,
+        "confusion_matrix": [
+          [
+            0,
+            2819
+          ],
+          [
+            0,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Logistic Regression: metrics_t",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.45754554829838434,
+        "balanced_accuracy": 0.5049860076465256,
+        "precision": 0.031486146095717885,
+        "recall": 0.5555555555555556,
+        "f1": 0.05959475566150179,
+        "roc_auc": 0.4936896456584289,
+        "pr_auc": 0.03655606802994131,
+        "confusion_matrix": [
+          [
+            1281,
+            1538
+          ],
+          [
+            40,
+            50
+          ]
+        ]
+      },
+      "tuned_threshold": 0.33,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.11604714415231188,
+      "tuned_threshold_results": {
+        "accuracy": 0.17428669645926434,
+        "balanced_accuracy": 0.4986677702889125,
+        "precision": 0.030844155844155844,
+        "recall": 0.8444444444444444,
+        "f1": 0.05951448707909162,
+        "roc_auc": 0.4936896456584289,
+        "pr_auc": 0.03655606802994131,
+        "confusion_matrix": [
+          [
+            431,
+            2388
+          ],
+          [
+            14,
+            76
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Random Forest: metrics_t + diff_stats",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9659676864902028,
+        "balanced_accuracy": 0.6167238185329706,
+        "precision": 0.41509433962264153,
+        "recall": 0.24444444444444444,
+        "f1": 0.3076923076923077,
+        "roc_auc": 0.7713018800993259,
+        "pr_auc": 0.25806578885370807,
+        "confusion_matrix": [
+          [
+            2788,
+            31
+          ],
+          [
+            68,
+            22
+          ]
+        ]
+      },
+      "tuned_threshold": 0.3,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.2928870292887029,
+      "tuned_threshold_results": {
+        "accuracy": 0.9412169130285322,
+        "balanced_accuracy": 0.6684915848803752,
+        "precision": 0.22818791946308725,
+        "recall": 0.37777777777777777,
+        "f1": 0.28451882845188287,
+        "roc_auc": 0.7713018800993259,
+        "pr_auc": 0.25806578885370807,
+        "confusion_matrix": [
+          [
+            2704,
+            115
+          ],
+          [
+            56,
+            34
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Random Forest: metrics_t + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9704365761430045,
+        "balanced_accuracy": 0.559869536084506,
+        "precision": 0.6111111111111112,
+        "recall": 0.12222222222222222,
+        "f1": 0.2037037037037037,
+        "roc_auc": 0.9399826573647078,
+        "pr_auc": 0.39353431756655954,
+        "confusion_matrix": [
+          [
+            2812,
+            7
+          ],
+          [
+            79,
+            11
+          ]
+        ]
+      },
+      "tuned_threshold": 0.22,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.4717607973421927,
+      "tuned_threshold_results": {
+        "accuracy": 0.9522172567892747,
+        "balanced_accuracy": 0.722571045682078,
+        "precision": 0.31851851851851853,
+        "recall": 0.4777777777777778,
+        "f1": 0.38222222222222224,
+        "roc_auc": 0.9399826573647078,
+        "pr_auc": 0.39353431756655954,
+        "confusion_matrix": [
+          [
+            2727,
+            92
+          ],
+          [
+            47,
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Random Forest: metrics_t + diff_stats + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.971467858370574,
+        "balanced_accuracy": 0.6410744550865162,
+        "precision": 0.5777777777777777,
+        "recall": 0.28888888888888886,
+        "f1": 0.3851851851851852,
+        "roc_auc": 0.9413188285838162,
+        "pr_auc": 0.4537166256987023,
+        "confusion_matrix": [
+          [
+            2800,
+            19
+          ],
+          [
+            64,
+            26
+          ]
+        ]
+      },
+      "tuned_threshold": 0.3,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.5054151624548736,
+      "tuned_threshold_results": {
+        "accuracy": 0.9580611894121691,
+        "balanced_accuracy": 0.7632336131804028,
+        "precision": 0.3787878787878788,
+        "recall": 0.5555555555555556,
+        "f1": 0.45045045045045046,
+        "roc_auc": 0.9413188285838162,
+        "pr_auc": 0.4537166256987023,
+        "confusion_matrix": [
+          [
+            2737,
+            82
+          ],
+          [
+            40,
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "model": "XGBoost: metrics_t + diff_stats",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9535922997593674,
+        "balanced_accuracy": 0.6910113909581805,
+        "precision": 0.31092436974789917,
+        "recall": 0.4111111111111111,
+        "f1": 0.35406698564593303,
+        "roc_auc": 0.8386366323755469,
+        "pr_auc": 0.25033914161133997,
+        "confusion_matrix": [
+          [
+            2737,
+            82
+          ],
+          [
+            53,
+            37
+          ]
+        ]
+      },
+      "tuned_threshold": 0.4,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.3877551020408163,
+      "tuned_threshold_results": {
+        "accuracy": 0.9319353729804056,
+        "balanced_accuracy": 0.6905935911079579,
+        "precision": 0.20967741935483872,
+        "recall": 0.43333333333333335,
+        "f1": 0.2826086956521739,
+        "roc_auc": 0.8386366323755469,
+        "pr_auc": 0.25033914161133997,
+        "confusion_matrix": [
+          [
+            2672,
+            147
+          ],
+          [
+            51,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "model": "XGBoost: metrics_t + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9587487108972156,
+        "balanced_accuracy": 0.7098064719561704,
+        "precision": 0.36363636363636365,
+        "recall": 0.4444444444444444,
+        "f1": 0.4,
+        "roc_auc": 0.9283867407670174,
+        "pr_auc": 0.3516243677263511,
+        "confusion_matrix": [
+          [
+            2749,
+            70
+          ],
+          [
+            50,
+            40
+          ]
+        ]
+      },
+      "tuned_threshold": 0.37,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.48942598187311176,
+      "tuned_threshold_results": {
+        "accuracy": 0.9491234101065659,
+        "balanced_accuracy": 0.7263529226281975,
+        "precision": 0.3013698630136986,
+        "recall": 0.4888888888888889,
+        "f1": 0.3728813559322034,
+        "roc_auc": 0.9283867407670174,
+        "pr_auc": 0.3516243677263511,
+        "confusion_matrix": [
+          [
+            2717,
+            102
+          ],
+          [
+            46,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "model": "XGBoost: metrics_t + diff_stats + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9597799931247851,
+        "balanced_accuracy": 0.7748768278743448,
+        "precision": 0.3969465648854962,
+        "recall": 0.5777777777777777,
+        "f1": 0.47058823529411764,
+        "roc_auc": 0.9511095345079027,
+        "pr_auc": 0.4681883669349581,
+        "confusion_matrix": [
+          [
+            2740,
+            79
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      },
+      "tuned_threshold": 0.35000000000000003,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.5329341317365269,
+      "tuned_threshold_results": {
+        "accuracy": 0.9508422138191819,
+        "balanced_accuracy": 0.8186689527413189,
+        "precision": 0.3485714285714286,
+        "recall": 0.6777777777777778,
+        "f1": 0.46037735849056605,
+        "roc_auc": 0.9511095345079027,
+        "pr_auc": 0.4681883669349581,
+        "confusion_matrix": [
+          [
+            2705,
+            114
+          ],
+          [
+            29,
+            61
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LightGBM: metrics_t + diff_stats",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.966311447232726,
+        "balanced_accuracy": 0.6222793740885262,
+        "precision": 0.42592592592592593,
+        "recall": 0.25555555555555554,
+        "f1": 0.3194444444444444,
+        "roc_auc": 0.8362145756966617,
+        "pr_auc": 0.23610749108592569,
+        "confusion_matrix": [
+          [
+            2788,
+            31
+          ],
+          [
+            67,
+            23
+          ]
+        ]
+      },
+      "tuned_threshold": 0.21,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.35526315789473684,
+      "tuned_threshold_results": {
+        "accuracy": 0.9511859745617051,
+        "balanced_accuracy": 0.6736352528477396,
+        "precision": 0.2833333333333333,
+        "recall": 0.37777777777777777,
+        "f1": 0.3238095238095238,
+        "roc_auc": 0.8362145756966617,
+        "pr_auc": 0.23610749108592569,
+        "confusion_matrix": [
+          [
+            2733,
+            86
+          ],
+          [
+            56,
+            34
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LightGBM: metrics_t + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9566861464420763,
+        "balanced_accuracy": 0.7571459540420165,
+        "precision": 0.3656716417910448,
+        "recall": 0.5444444444444444,
+        "f1": 0.4375,
+        "roc_auc": 0.9287375349808837,
+        "pr_auc": 0.377653143922458,
+        "confusion_matrix": [
+          [
+            2734,
+            85
+          ],
+          [
+            41,
+            49
+          ]
+        ]
+      },
+      "tuned_threshold": 0.68,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.4669603524229075,
+      "tuned_threshold_results": {
+        "accuracy": 0.9635613612925404,
+        "balanced_accuracy": 0.690776871230933,
+        "precision": 0.4090909090909091,
+        "recall": 0.4,
+        "f1": 0.4044943820224719,
+        "roc_auc": 0.9287375349808837,
+        "pr_auc": 0.377653143922458,
+        "confusion_matrix": [
+          [
+            2767,
+            52
+          ],
+          [
+            54,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LightGBM: metrics_t + diff_stats + PCA(CodeBERT, var=0.90)",
+      "default_threshold": 0.5,
+      "default_threshold_results": {
+        "accuracy": 0.9601237538673083,
+        "balanced_accuracy": 0.7427850695676166,
+        "precision": 0.3898305084745763,
+        "recall": 0.5111111111111111,
+        "f1": 0.4423076923076923,
+        "roc_auc": 0.9436443183161878,
+        "pr_auc": 0.47558928600732736,
+        "confusion_matrix": [
+          [
+            2747,
+            72
+          ],
+          [
+            44,
+            46
+          ]
+        ]
+      },
+      "tuned_threshold": 0.51,
+      "threshold_selection_metric": "f1",
+      "validation_threshold_score": 0.539568345323741,
+      "tuned_threshold_results": {
+        "accuracy": 0.9608112753523548,
+        "balanced_accuracy": 0.7431398052895037,
+        "precision": 0.39655172413793105,
+        "recall": 0.5111111111111111,
+        "f1": 0.44660194174757284,
+        "roc_auc": 0.9436443183161878,
+        "pr_auc": 0.47558928600732736,
+        "confusion_matrix": [
+          [
+            2749,
+            70
+          ],
+          [
+            44,
+            46
+          ]
+        ]
+      }
+    }
+  ]
+}

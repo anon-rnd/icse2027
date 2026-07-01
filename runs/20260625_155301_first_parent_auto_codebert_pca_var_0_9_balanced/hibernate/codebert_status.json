@@ -1,0 +1,11 @@
+{
+  "used_codebert": true,
+  "embedding_status": {
+    "available": true,
+    "reason": "all embeddings found",
+    "total_samples": 17344,
+    "found_embeddings": 17344,
+    "missing_embeddings": 0,
+    "missing_examples": []
+  }
+}
